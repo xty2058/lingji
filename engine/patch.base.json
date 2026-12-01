@@ -1,0 +1,153 @@
+[
+  {
+    "id": "tool-plugin-manager",
+    "disabled": true
+  },
+  {
+    "id": "tool-working-directory",
+    "disabled": true
+  },
+  {
+    "id": "tool-bash",
+    "disabled": true
+  },
+  {
+    "id": "tool-pwsh",
+    "disabled": true
+  },
+  {
+    "id": "tool-jobs",
+    "disabled": true
+  },
+  {
+    "id": "tool-fs",
+    "disabled": true
+  },
+  {
+    "id": "tool-fs-search",
+    "disabled": true
+  },
+  {
+    "id": "tool-skill",
+    "disabled": true
+  },
+  {
+    "id": "tool-agent-team",
+    "disabled": true
+  },
+  {
+    "id": "tool-subagent-control",
+    "disabled": true
+  },
+  {
+    "id": "tool-subagent",
+    "disabled": true
+  },
+  {
+    "id": "tool-subagent-fork",
+    "disabled": true
+  },
+  {
+    "id": "tool-workflow",
+    "disabled": true
+  },
+  {
+    "id": "tool-todo",
+    "disabled": true
+  },
+  {
+    "id": "tool-goal",
+    "disabled": true
+  },
+  {
+    "id": "tool-web",
+    "disabled": true
+  },
+  {
+    "id": "tool-executor-ptc",
+    "disabled": true
+  },
+  {
+    "id": "subagent-model-selection-settings",
+    "disabled": true
+  },
+  {
+    "id": "cordis-inspect-providers",
+    "disabled": true
+  },
+  {
+    "id": "workspace-dependencies",
+    "disabled": true
+  },
+  {
+    "id": "plan-mode",
+    "disabled": true
+  },
+  {
+    "id": "plugin-manager",
+    "disabled": true
+  },
+  {
+    "id": "hmr",
+    "disabled": true
+  },
+  {
+    "id": "agent-instructions",
+    "disabled": true
+  },
+  {
+    "id": "skill-filesystem",
+    "disabled": true
+  },
+  {
+    "id": "session-title-llm",
+    "disabled": true
+  },
+  {
+    "insert": [
+      {
+        "id": "lingji-business",
+        "name": "./src/business-tools.ts"
+      },
+      {
+        "id": "lingji-tool-audit",
+        "name": "./src/audit.ts"
+      }
+    ]
+  },
+  {
+    "id": "preset-standard",
+    "disabled": true
+  },
+  {
+    "id": "preset-minimal",
+    "disabled": true
+  },
+  {
+    "id": "preset-cordis",
+    "disabled": true
+  },
+  {
+    "id": "preset-ptc",
+    "disabled": true
+  },
+  {
+    "id": "agent-preset-registry",
+    "config": {
+      "default": "lingji"
+    }
+  },
+  {
+    "insert": [
+      {
+        "id": "preset-lingji",
+        "name": "@deepseek-ai/dsh-agent-preset",
+        "config": {
+          "id": "lingji",
+          "name": "灵机",
+          "plugins": []
+        }
+      }
+    ]
+  }
+]

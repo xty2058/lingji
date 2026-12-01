@@ -1,0 +1,5 @@
+.hero { margin-bottom: 42px; text-align: center; }
+.title { margin: 0; line-height: 0; }
+.titleImage { display: inline-block; width: min(100%, 579px); height: auto; }
+.description { margin: 12px 0 0; color: var(--color-text-secondary); font-size: 16px; font-weight: 400; line-height: 100%; letter-spacing: 2px; text-align: center; }
+@media (max-width: 760px) { .hero { margin-bottom: 30px; } .description { font-size: 14px; line-height: 22px; } }

@@ -1,0 +1,31 @@
+/* 直播切片的上传、选片和竖版结果 */
+.bar { display: block; width: 100%; height: 8px; margin-top: 8px; accent-color: var(--color-brand); }
+.pick { position: relative; margin-top: 12px; }
+.pick input, .candidates input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.candidates input { z-index: 1; margin: 0; }
+.pick:focus-within, .candidates label:has(input:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.hint { margin: 6px 0 0; font-size: 13px; line-height: 18px; color: var(--color-text-secondary); }
+.candidates { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.candidates label { position: relative; display: flex; gap: 10px; min-height: 44px; padding: 12px; background: var(--color-run-tile); border: 1px solid transparent; border-radius: var(--radius-btn); cursor: pointer; }
+.candidates label:has(input:checked) { border-color: var(--color-brand); background: var(--color-brand-bg); }
+.check { flex: none; display: grid; place-items: center; width: 16px; height: 16px; margin-top: 3px; border: 1px solid var(--color-border-hover); border-radius: var(--radius-media); background: var(--color-bg-card); }
+input:checked + .check { color: var(--color-bg-card); background: var(--color-brand); border-color: var(--color-brand); }
+input:checked + .check::before { content: '✓'; font-size: 13px; line-height: 1; }
+.body { display: grid; gap: 2px; min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.head strong { font-weight: 600; color: var(--color-text-strong); }
+.time { font-size: 13px; line-height: 18px; color: var(--color-text-secondary); }
+.reason { font-size: 13px; line-height: 20px; color: var(--color-text); }
+.clips { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+.frame { aspect-ratio: 9 / 16; }
+.frame > img { object-fit: cover; }
+/* 操作条留在播放器控件上方，避免挡住播放和进度控制。 */
+.frame:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+.frame:has(video) > :last-child { bottom: 50px; }
+.frame:has(video) > .caption { bottom: 40px; pointer-events: none; }
+/* 确认识别前填写品牌名、商品名（语音识别热词）；输入框样式与邀请码弹窗一致 */
+.keywords { display: grid; gap: 6px; margin: 14px 0 4px; font-size: 13px; color: var(--color-text-strong); }
+.keywords input { width: 100%; height: 40px; padding: 0 12px; color: var(--color-text-strong); font-size: 14px; background: #fff; border: 1px solid #d3d7e0; border-radius: var(--radius-btn); outline: 0; transition: border-color 0.16s ease, box-shadow 0.16s ease; }
+.keywords input::placeholder { color: var(--color-text-placeholder); }
+.keywords input:focus { border-color: var(--color-brand); box-shadow: 0 0 0 3px rgba(25, 171, 255, 0.14); }
+.keywords small { font-size: 12px; color: var(--color-text-secondary); }

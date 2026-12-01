@@ -1,0 +1,11 @@
+{
+  "name": "@lingji/engine",
+  "private": true,
+  "type": "module",
+  "description": "dsh 引擎配置：只加载灵机业务工具。这里的依赖只用于本机桌面副本（0.2.2-rc.3）解析工具源码的 import。",
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.1.0",
+    "@deepseek-ai/dsh-llm": "0.2.2-rc.3",
+    "@deepseek-ai/dsh-tools": "0.2.2-rc.3"
+  }
+}

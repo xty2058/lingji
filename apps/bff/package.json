@@ -1,0 +1,29 @@
+{
+  "name": "@lingji/bff",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "oss:check": "node --env-file-if-exists=.env src/media/oss-check.ts",
+    "dev": "node --env-file-if-exists=.env --watch src/server.ts",
+    "start": "node --env-file-if-exists=.env src/server.ts",
+    "test": "node --test src/*.test.ts src/detail/*.test.ts src/video/*.test.ts src/clip/*.test.ts src/delivery/*.test.ts src/tools/*.test.ts src/similar/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "metrics": "node --env-file-if-exists=.env src/metrics/cli.ts",
+    "invite": "node src/invite-cli.ts",
+    "image:smoke": "node --env-file-if-exists=.env src/detail/smoke-image.ts",
+    "plan:smoke": "node --env-file-if-exists=.env src/detail/smoke-plan.ts",
+    "asr:smoke": "node --env-file-if-exists=.env src/clip/smoke-asr.ts",
+    "draft:eval": "node --env-file-if-exists=.env src/tools/eval-draft-check.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "@types/ws": "^8.18.2",
+    "typescript": "5.9"
+  },
+  "dependencies": {
+    "fflate": "^0.8.3",
+    "sharp": "^0.35.5",
+    "ws": "^8.23.0"
+  }
+}

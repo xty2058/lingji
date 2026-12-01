@@ -1,0 +1,74 @@
+/* 智能商详的分镜编辑、质检和长图预览 */
+.concept { margin: 6px 0 0; font-size: 13px; color: var(--color-text-secondary); }
+.question { margin-top: 24px; }
+.question label { display: block; font-weight: 500; }
+.pages { display: grid; gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; }
+.pages li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 14px; padding: 12px; border: 1px solid var(--color-border); border-radius: 12px; }
+.pageThumb { display: grid; place-items: center; width: 64px; aspect-ratio: 2 / 3; object-fit: cover; color: var(--color-text-secondary); background: var(--color-run-tile); border-radius: 8px; font-size: 18px; font-weight: 600; }
+.pageEdit { min-width: 0; }
+.pageHead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; font-weight: 600; }
+.fieldLabel { display: block; margin-bottom: 4px; font-size: 13px; color: var(--color-text-secondary); }
+.pages details { margin-top: 6px; }
+.pages summary { font-size: 13px; color: var(--color-text-secondary); cursor: pointer; }
+.pages details textarea { margin-top: 6px; }
+.proposals .proposal { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--color-border); }
+.proposalHead { margin: 0; font-weight: 500; }
+.proposalNote { margin: 6px 0 0; font-size: 13px; color: var(--color-text-secondary); }
+.diff { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+.diff > div { min-width: 0; padding: 8px 10px; background: var(--color-run-tile); border-radius: 8px; overflow-wrap: anywhere; }
+.diff span { display: block; margin-bottom: 2px; font-size: 13px; color: var(--color-text-secondary); }
+.diff p { margin: 0; }
+.diff > div:first-child p { color: var(--color-text-secondary); }
+@media (max-width: 600px) { .diff { grid-template-columns: 1fr; } }
+.setReview { margin-top: 24px; padding: 10px 12px; font-size: 13px; background: var(--color-run-warning-bg); border-radius: 8px; }
+.setReview ul { margin: 4px 0 0; padding-left: 18px; }
+
+.grid { grid-template-columns: repeat(4, minmax(0, 1fr)); align-content: start; }
+.deliveryGrid { grid-area: images; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.thumb { aspect-ratio: 2 / 3; }
+.thumb:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+.imageLink, .imageLink img { display: block; width: 100%; height: 100%; }
+.imageLink img { object-fit: contain; background: var(--color-run-tile); } /* 首图是方图，不裁切，避免切掉图上文字 */
+.overlay { position: absolute; top: 8px; right: 8px; padding: 2px 6px; font-size: 13px; color: var(--color-bg-card); background: rgba(26, 31, 40, .72); border-radius: 6px; pointer-events: none; }
+.attention { position: absolute; top: 8px; left: 8px; padding: 2px 7px; border-radius: 999px; color: var(--color-run-warning); background: var(--color-run-warning-bg); font-size: 13px; line-height: 18px; }
+.issues { margin: 0; padding-left: 16px; }
+
+.deliverables {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  grid-template-areas: 'phone images' 'download .';
+  gap: 12px 24px;
+}
+.phone {
+  position: relative;
+  grid-area: phone;
+  max-height: 640px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+}
+.longPreview { position: absolute; inset: 0; overflow: auto; }
+.longPreview:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -3px; border-radius: inherit; }
+.longPreview img { display: block; width: 100%; }
+.longDownload { grid-area: download; }
+.longDownload a { width: 100%; }
+
+@media (max-width: 760px) {
+  .deliverables { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'phone' 'download' 'images'; }
+  .phone { height: 420px; }
+}
+/* 对话栏变窄时提前堆叠，为单张操作留出空间。 */
+@container (max-width: 752px) {
+  .deliverables { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'phone' 'download' 'images'; }
+  .phone { height: 420px; }
+}
+@container (max-width: 600px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@container (max-width: 450px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (max-width: 290px) {
+  .pageThumb { width: 46px; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+}

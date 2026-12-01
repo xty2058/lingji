@@ -1,0 +1,12 @@
+node_modules
+dist
+.DS_Store
+*.tsbuildinfo
+# 灵感广场示例视频（体积大，不进仓库）
+apps/web/public/brand/inspiration-video/
+# BFF 本机配置和运行数据（含访客与会话的对应关系）
+apps/bff/.env
+apps/bff/data/
+logs/
+# 测试用的直播录像（来自网上公开视频，只做内部测试，不进仓库、不公开）
+test-media/

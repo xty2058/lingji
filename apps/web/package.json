@@ -1,0 +1,31 @@
+{
+  "name": "@lingji/web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b --noEmit",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "typescript": "5.9",
+    "vite": "^8.3.8"
+  },
+  "dependencies": {
+    "@ai-sdk/react": "^4.0.181",
+    "@bg0/browser": "^0.1.1",
+    "ai": "^7.0.177",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-easy-crop": "^6.2.5",
+    "react-markdown": "^10.1.0",
+    "react-router-dom": "^7.18.6",
+    "remark-gfm": "^4.0.1",
+    "yet-another-react-lightbox": "^3.33.1"
+  }
+}

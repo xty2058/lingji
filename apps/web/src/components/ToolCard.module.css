@@ -1,0 +1,19 @@
+/* 任务进度卡片 */
+.card { width: 100%; padding: 16px; color: var(--color-text-strong); background: #fff; border: 1px solid var(--color-border); border-radius: 16px; box-shadow: 0 0 16.8px rgba(248, 248, 248, 0.25); }
+.header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.title { font-size: 14px; font-weight: 500; line-height: 20px; }
+.status { flex: none; padding: 0 8px; font-size: 12px; line-height: 20px; border-radius: 10px; }
+.working { color: var(--color-brand); background: var(--color-brand-bg); animation: pulse 1.4s ease-in-out infinite; }
+.ready { color: #0a8f5b; background: #e9f8f1; }
+.error { color: #d93026; }
+.status.error { background: #fdeceb; }
+.fields { display: grid; gap: 8px; margin: 12px 0 0; }
+.field { display: grid; grid-template-columns: 64px 1fr; gap: 12px; font-size: 14px; line-height: 22px; }
+.field dt { color: var(--color-text-secondary); }
+.field dd { margin: 0; color: var(--color-text); overflow-wrap: anywhere; }
+.note, p.error { margin: 12px 0 0; font-size: 12px; line-height: 20px; }
+.note { color: var(--color-text-placeholder); }
+@keyframes pulse { 50% { opacity: 0.55; } }
+@media (prefers-reduced-motion: reduce) { .working { animation: none; } }
+
+.quiet { margin: 0; font-size: 12px; line-height: 20px; color: var(--color-text-placeholder); }

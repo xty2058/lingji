@@ -1,0 +1,100 @@
+[
+ {
+  "id": "101",
+  "tag": "爆款讲品",
+  "duration": "00:15",
+  "title": "保温杯一分钟卖点讲解",
+  "cover": "/brand/inspiration/00.svg",
+  "video": "/brand/inspiration-video/00.mp4",
+  "pinned": true,
+  "types": [],
+  "categoryPath": null
+ },
+ {
+  "id": "102",
+  "tag": "质感种草",
+  "duration": "00:15",
+  "title": "粉底液上脸质地演示",
+  "cover": "/brand/inspiration/01.svg",
+  "video": "/brand/inspiration-video/01.mp4",
+  "pinned": true,
+  "types": [],
+  "categoryPath": null
+ },
+ {
+  "id": "103",
+  "tag": "氛围剧情",
+  "duration": "00:15",
+  "title": "夏日冰饮开瓶氛围短片",
+  "cover": "/brand/inspiration/02.svg",
+  "video": "/brand/inspiration-video/02.mp4",
+  "pinned": true,
+  "types": [],
+  "categoryPath": null
+ },
+ {
+  "id": "104",
+  "tag": "商品展示",
+  "duration": "00:15",
+  "title": "纯色T恤城市街头穿搭",
+  "cover": "/brand/inspiration/03.svg",
+  "video": "/brand/inspiration-video/03.mp4",
+  "pinned": false,
+  "types": [
+   "PRODUCT_DISPLAY"
+  ],
+  "categoryPath": "女装>T恤"
+ },
+ {
+  "id": "105",
+  "tag": "试用测评",
+  "duration": "00:15",
+  "title": "连衣裙户外穿搭展示",
+  "cover": "/brand/inspiration/04.svg",
+  "video": "/brand/inspiration-video/04.mp4",
+  "pinned": false,
+  "types": [
+   "TRIAL_REVIEW"
+  ],
+  "categoryPath": "女装>连衣裙"
+ },
+ {
+  "id": "106",
+  "tag": "试用测评",
+  "duration": "00:15",
+  "title": "卤味零食开袋试吃",
+  "cover": "/brand/inspiration/05.svg",
+  "video": "/brand/inspiration-video/05.mp4",
+  "pinned": false,
+  "types": [
+   "TRIAL_REVIEW"
+  ],
+  "categoryPath": "零食>卤味熟食"
+ },
+ {
+  "id": "107",
+  "tag": "商品展示",
+  "duration": "00:15",
+  "title": "针织上衣镜前穿搭",
+  "cover": "/brand/inspiration/06.svg",
+  "video": "/brand/inspiration-video/06.mp4",
+  "pinned": false,
+  "types": [
+   "PRODUCT_DISPLAY"
+  ],
+  "categoryPath": "女装>针织衫"
+ },
+ {
+  "id": "108",
+  "tag": "剧情演绎",
+  "duration": "00:15",
+  "title": "情侣夏日出游穿搭",
+  "cover": "/brand/inspiration/07.svg",
+  "video": "/brand/inspiration-video/07.mp4",
+  "pinned": false,
+  "types": [
+   "STORY_PERFORMANCE"
+  ],
+  "categoryPath": "男装>套装"
+ }
+]

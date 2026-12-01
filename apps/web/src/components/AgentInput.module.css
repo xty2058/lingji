@@ -1,0 +1,39 @@
+.composer { --composer-max-height: 434px; --editor-bottom-space: 72px; --editor-max-height: calc(var(--composer-max-height) - 26px - var(--editor-bottom-space)); position: relative; z-index: 10; width: min(100%, var(--creation-width)); min-height: 160px; max-height: var(--composer-max-height); padding: 24px 16px var(--editor-bottom-space) 138px; background: rgba(255, 255, 255, 0.96); border: 1px solid var(--color-border-composer); border-radius: var(--radius-composer); box-shadow: var(--shadow-soft); }
+.materialActions { position: absolute; top: 24px; left: 24px; z-index: 20; width: 90px; height: 104px; }
+.addButton, .thumb { display: inline-flex; align-items: center; justify-content: center; width: 90px; height: 100px; padding: 0; background: linear-gradient(180deg, #f8f8f9 0%, #eff9fc 100%); border: 2px solid #fff; border-radius: var(--radius-add); box-shadow: var(--shadow-add); transform: rotate(-6deg); transform-origin: center; transition: transform 0.18s var(--ease); }
+.addButton { cursor: pointer; }
+.addButton:hover { transform: rotate(-6deg) scale(1.23); }
+.addButton:focus-visible { border-color: #dff4ff; outline: none; }
+.addIcon { width: 24px; height: 24px; object-fit: contain; }
+.thumb { position: relative; }
+.thumb > img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
+/* 缩略图移除、数量角标、功能标签 */
+.remove { position: absolute; top: -8px; right: -8px; display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; padding: 0; color: #fff; font-size: 14px; line-height: 1; background: rgba(26, 31, 40, 0.72); border: 0; border-radius: 50%; cursor: pointer; }
+.count { position: absolute; right: 6px; bottom: 6px; min-width: 18px; padding: 0 5px; color: #fff; font-size: 12px; line-height: 18px; text-align: center; background: rgba(26, 31, 40, 0.72); border-radius: 9px; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+.editorArea { position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; overflow: hidden; }
+.featureTag { display: inline-flex; align-items: center; align-self: flex-start; gap: 4px; height: 26px; margin-left: 12px; padding: 0 6px 0 10px; color: var(--color-brand); font-size: 13px; font-weight: 500; line-height: 26px; background: var(--color-brand-bg); border-radius: var(--radius-input); }
+.featureTag button { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; padding: 0; color: inherit; font-size: 14px; line-height: 1; background: transparent; border: 0; border-radius: 50%; cursor: pointer; }
+.featureTag button:hover { background: rgba(25, 171, 255, 0.16); }
+.textarea { width: 100%; min-height: 32px; max-height: var(--editor-max-height); padding: 0 12px 8px; overflow-y: auto; resize: none; color: var(--color-text); font-size: 14px; line-height: 22px; background: transparent; border: 0; outline: 0; scrollbar-width: thin; scrollbar-color: #d9d9d9 transparent; }
+.textarea::placeholder { color: var(--color-text-placeholder); }
+.actionGroup { position: absolute; right: 24px; bottom: 24px; z-index: 2; display: flex; align-items: center; gap: 16px; }
+.homeSubmit { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 46px; min-width: 46px; height: 36px; padding: 0; color: #fff; background: var(--gradient-primary); border: 0; border-radius: 20px; cursor: pointer; transition: filter 0.18s ease, transform 0.18s ease; }
+.homeSubmit:not(:disabled):hover { filter: brightness(1.05); }
+.homeSubmit:not(:disabled):active { transform: scale(0.98); }
+.homeSubmit:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.homeSubmit:disabled { background: var(--color-btn-disabled); cursor: not-allowed; }
+/* 发送按钮全站同一个样子：首页原稿的胶囊形状 + 1.0 的青蓝渐变 */
+.send { composes: homeSubmit; }
+.submitIcon { width: 10px; height: 12px; object-fit: contain; }
+@media (max-width: 760px) { .composer { min-height: 210px; padding-right: 24px; } .actionGroup { right: 24px; bottom: 18px; } }
+/* 紧凑样式与停止按钮 */
+.compact { --composer-max-height: 426px; --editor-bottom-space: 64px; width: min(100%, 819px); min-height: 119px; padding-left: 102px; border-radius: 20px; }
+.compact .materialActions { left: 16px; width: 70px; height: 80px; }
+.compact .addButton, .compact .thumb { width: 66px; height: 74px; border-radius: 12px; }
+.compact .thumb > img { border-radius: 10px; }
+.compact .addIcon { width: 20px; height: 20px; }
+.compact .actionGroup { right: 16px; bottom: 16px; }
+.stop { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 36px; padding: 0; background: #1d2129; border: 0; border-radius: 20px; cursor: pointer; }
+.stop:hover { background: #0f1114; }
+.stopIcon { display: block; width: 10px; height: 10px; background: #fff; border-radius: 2px; }

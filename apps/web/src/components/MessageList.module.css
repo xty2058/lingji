@@ -1,0 +1,35 @@
+.list { --avatar-size: 28px; display: flex; flex-direction: column; gap: 20px; width: 100%; }
+.user { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.images { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.images img { width: 72px; height: 72px; object-fit: cover; border: 1px solid var(--color-border); border-radius: 12px; }
+.bubble { max-width: 70%; padding: 10px 14px; color: var(--color-text-strong); font-size: 15px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--color-brand-bg); border-radius: 16px 6px 16px 16px; }
+.featureTag { margin-inline-end: 6px; }
+
+.assistant, .thinking { display: grid; grid-template-columns: var(--avatar-size) minmax(0, 1fr); gap: 10px; }
+.avatar { width: var(--avatar-size); height: var(--avatar-size); object-fit: contain; border-radius: 8px; }
+.assistantContent { display: grid; grid-column: 2; gap: 8px; min-width: 0; }
+.assistant + .assistant { margin-top: -12px; }
+.agentName { color: var(--color-text-strong); font-size: 13px; font-weight: 600; line-height: 20px; }
+.thinking { align-items: center; justify-items: start; color: var(--color-text); font-size: 15px; }
+
+.markdown { min-width: 0; color: var(--color-text); font-size: 15px; line-height: 1.75; overflow-wrap: anywhere; }
+.markdown > :first-child { margin-top: 0; }
+.markdown > :last-child { margin-bottom: 0; }
+.markdown :is(p, ul, ol, pre, blockquote, table) { margin: 0 0 8px; }
+.markdown :is(ul, ol) { padding-inline-start: 1.2em; }
+.markdown li > :last-child { margin-bottom: 0; }
+.markdown strong { color: var(--color-text-strong); font-weight: 600; }
+.markdown :is(h1, h2, h3, h4, h5, h6) { margin: 12px 0 8px; color: var(--color-text-strong); font-size: 15px; font-weight: 600; line-height: 1.4; }
+.markdown h1 { font-size: 19px; }
+.markdown h2 { font-size: 17px; }
+.markdown a { color: var(--color-link); }
+.markdown code { padding: 1px 5px; font-size: .875em; background: var(--color-bg-placeholder); border-radius: 4px; }
+.markdown pre { max-width: 100%; padding: 10px 12px; overflow-x: auto; background: var(--color-bg-placeholder); border-radius: 8px; }
+.markdown pre code { padding: 0; background: none; }
+.markdown blockquote { padding-inline-start: 12px; border-inline-start: 2px solid var(--color-border-hover); }
+.markdown table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+.markdown th, .markdown td { padding: 6px 12px; text-align: left; border: 1px solid var(--color-border); }
+.markdown th { color: var(--color-text-strong); font-weight: 600; background: var(--color-bg-layout); }
+.markdown img { max-width: 100%; height: auto; }
+
+@media (max-width: 600px) { .list { --avatar-size: 24px; } }

@@ -1,0 +1,54 @@
+/* 起始页 */
+.start { display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 120px 48px 80px; background: var(--color-bg-page); }
+.startTitle { margin: 0; color: var(--color-text-strong); font-size: 32px; font-weight: 600; line-height: 40px; }
+.startDesc { margin: 12px 0 42px; color: var(--color-text-secondary); font-size: 16px; line-height: 16px; letter-spacing: 2px; text-align: center; }
+
+.quick, .recent { width: min(100%, var(--creation-width)); margin-top: 32px; }
+.quick h2, .recent h2 { margin: 0 0 12px; color: var(--color-text-strong); font-size: 16px; font-weight: 600; line-height: 24px; }
+.quickGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.quickCard { display: flex; align-items: center; gap: 12px; height: 72px; padding: 7px; color: var(--color-text-strong); font: inherit; text-align: start; background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-add); cursor: pointer; }
+.quickCard:hover { border-color: var(--color-brand); }
+.quickCard img { flex: none; width: 82px; height: 56px; object-fit: cover; object-position: right; background: var(--color-bg-placeholder); border-radius: var(--radius-nav); }
+.quickCard strong { display: block; font-size: 14px; font-weight: 600; line-height: 20px; }
+.quickCard span span { display: block; color: var(--color-text-secondary); font-size: 12px; line-height: 18px; }
+
+.recentGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.recentCard { display: flex; flex-direction: column; height: 100%; overflow: hidden; color: var(--color-text-strong); text-decoration: none; background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-add); transition: transform .18s var(--ease), box-shadow .18s var(--ease); }
+.recentCard:hover { box-shadow: var(--shadow-soft); transform: translateY(-2px); }
+.recentThumb { display: grid; place-items: center; aspect-ratio: 16 / 10; overflow: hidden; color: var(--color-text-secondary); background: var(--color-bg-placeholder); }
+.recentImage { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.recentLogo { width: 32px; height: 32px; object-fit: contain; border-radius: 8px; }
+.recentContent { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 14px; }
+.recentContent h3 { display: -webkit-box; margin: 0; overflow: hidden; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 14px; font-weight: 600; line-height: 20px; }
+.recentBadges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.recentBadges > :first-child { background: var(--color-brand-bg); }
+.recentContent time { margin-top: auto; color: var(--color-text-secondary); font-size: 12px; }
+.quickCard:focus-visible, .recentCard:focus-visible, .newChat:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+/* 对话页 */
+.chat { --chat-gutter: 48px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; background: var(--color-bg-page); }
+.chatHeader { position: sticky; top: 0; z-index: 6; width: 100%; height: 56px; padding-inline: var(--chat-gutter); background: color-mix(in srgb, var(--color-bg-page) 90%, transparent); border-bottom: 1px solid var(--color-border); backdrop-filter: blur(12px); }
+.chatHeaderInner { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: min(100%, var(--creation-width)); height: 100%; margin-inline: auto; }
+.chatHeader h1 { margin: 0; overflow: hidden; color: var(--color-text-strong); font-size: 16px; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
+.newChat { flex: none; padding: 5px 12px; color: var(--color-text-strong); font-size: 13px; font-weight: 500; text-decoration: none; background: var(--color-bg-card); border: 1px solid var(--color-border-hover); border-radius: var(--radius-btn); }
+.newChat:hover { border-color: var(--color-brand); }
+.thread { flex: 1; width: min(calc(100% - 2 * var(--chat-gutter)), var(--creation-width)); padding: 32px 0 32px; }
+.bottom { height: 1px; }
+.dock { position: sticky; bottom: 0; z-index: 5; display: flex; justify-content: center; width: 100%; padding: 0 var(--chat-gutter) 24px; background: var(--color-bg-page); }
+.dock::before { content: ''; position: absolute; inset: auto 0 100%; height: 32px; background: linear-gradient(transparent, var(--color-bg-page)); pointer-events: none; }
+.state { display: flex; align-items: center; justify-content: center; min-height: 100vh; color: var(--color-text-secondary); background: var(--color-bg-page); }
+.error { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; padding: 10px 14px; color: #d93026; font-size: 14px; line-height: 22px; background: #fdeceb; border-radius: 12px; }
+.error button { flex: none; padding: 0; color: inherit; font-size: 14px; text-decoration: underline; background: transparent; border: 0; cursor: pointer; }
+
+@media (max-width: 980px) { .recentGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .start { padding: 64px 20px 40px; }
+  .startDesc { font-size: 14px; line-height: 22px; margin-bottom: 30px; }
+  .quickGrid { grid-template-columns: minmax(0, 1fr); }
+  .chat { --chat-gutter: 16px; }
+}
+@media (max-width: 600px) { .recentGrid { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) {
+  .recentCard { transition: none; }
+  .recentCard:hover { transform: none; }
+}

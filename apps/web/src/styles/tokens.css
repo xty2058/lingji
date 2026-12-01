@@ -1,0 +1,85 @@
+/* 设计 token */
+:root {
+  --font-family: -apple-system, 'system-ui', 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+
+  /* 文字色 */
+  --color-text-strong: #1a1f28;   /* 标题、导航、卡片标题 */
+  --color-text: #202630;          /* 正文 */
+  --color-text-body: #2c2e30;     /* body 默认 */
+  --color-text-secondary: #7a8599;/* 副标题、未选中 Tab */
+  --color-text-tab-hover: #5c6880;
+  --color-text-placeholder: #afb5c2;
+  --color-text-muted: #a8afbd;    /* 下拉占位、搜索图标 */
+  --color-icon-muted: #9298a3;
+
+  /* 品牌与交互 */
+  --color-brand: #19abff;         /* 选中导航、选中 Tab */
+  --color-brand-bg: #f2fbff;      /* 选中导航图标底 */
+  --color-focus: #23b7ed;
+  --color-link: #326bfb;
+
+  /* 任务卡片的状态、媒体操作条与生成占位光 */
+  --color-run-warning: #a15c00;
+  --color-run-warning-bg: #fff6e5;
+  --color-run-success: #087c3d;
+  --color-run-success-bg: #ebf9f0;
+  --color-run-error: #c92f3c;
+  --color-run-error-bg: #fff0f0;
+  --color-run-tile: #f2f4f7; /* 任务卡片的占位和未选选项 */
+  --color-run-overlay: rgba(26, 31, 40, 0.82);
+  --color-run-sheen-green: #6cde41; /* 首页发送按钮的绿色 */
+
+  /* 背景 */
+  --color-bg-layout: #f7f8fa;
+  --color-bg-page: #fbfdff;
+  --color-bg-card: #ffffff;
+  --color-bg-placeholder: #eef1f5;
+
+  /* 边框 */
+  --color-border: #f0f1f5;
+  --color-border-input: #eef0f4;
+  --color-border-composer: #eef0f3;
+  --color-border-hover: #b8c0cc;
+
+  /* 按钮 */
+  --color-btn-dark: #1a1f28;
+  --color-btn-dark-hover: #303640;
+  --color-btn-disabled: #d3d7e0;
+  --gradient-primary: linear-gradient(90deg, #3fd0f6 0%, #3b8cff 100%); /* 主操作按钮 */
+  --gradient-send: radial-gradient(76% 120% at 0% 110%, rgba(108, 222, 65, 0.82) 0%, rgba(56, 130, 45, 0.48) 32%, rgba(108, 222, 65, 0) 70%),
+    radial-gradient(76% 120% at 100% 110%, rgba(52, 194, 247, 0.82) 0%, rgba(25, 102, 137, 0.48) 34%, rgba(52, 194, 247, 0) 70%);
+  --color-send-bg: #07100d;
+
+  /* 阴影 */
+  --shadow-soft: 0 0 52.5px rgba(0, 0, 0, 0.05);
+  --shadow-add: 0 0 63px rgba(13, 40, 79, 0.06);
+  --shadow-popover: 0 9px 28px 8px rgba(0, 0, 0, 0.05), 0 6px 16px rgba(0, 0, 0, 0.08), 0 3px 6px -4px rgba(0, 0, 0, 0.12);
+
+  /* 圆角 */
+  --radius-composer: 24px;
+  --radius-feature-card: 21px;
+  --radius-add: 16px;
+  --radius-nav-icon: 12px;
+  --radius-nav: 10px;
+  --radius-btn: 8px;
+  --radius-input: 6px;
+  --radius-media: 4px;
+
+  /* 尺寸 */
+  --sidebar-width: 92px;
+  --content-width: 1216px;
+  --creation-width: 1017px;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/*
+ * 适配规则（在 7 个宽度下实测核对）
+ * 侧边栏在所有宽度下固定 92px，不折叠。
+ *   > 1204px   完整桌面布局：创作区 1017px，功能卡片 3 列定宽 323px，灵感 5 列
+ *   ≤ 1204px   功能卡片 3 列等分收缩
+ *   ≤ 1100px   灵感筛选栏换行（Tab 一行，类目和搜索一行靠右）；灵感 4 列
+ *   ≤ 980px    功能卡片改为单列，每张最宽 323px
+ *   ≤ 760px    页面边距 48/20/40；标题区间距收紧；输入框最小高度 210px；灵感 3 列
+ *   ≤ 600px    灵感标题和筛选去掉左缩进，类目和搜索各占一半；灵感 2 列
+ * 灵感列数按容器宽度切换。
+ */

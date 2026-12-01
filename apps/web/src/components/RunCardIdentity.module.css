@@ -1,0 +1,17 @@
+.pill, .tag { display: inline-flex; align-items: center; border-radius: 999px; }
+.pill { flex: none; gap: 6px; height: 22px; padding: 0 8px; font-size: 12px; }
+.pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.working { color: var(--color-brand); background: var(--color-brand-bg); }
+.working::before { animation: pulse 2s ease-in-out infinite; }
+.ready { color: var(--color-run-success); background: var(--color-run-success-bg); }
+.warn { color: var(--color-run-warning); background: var(--color-run-warning-bg); }
+.error { color: var(--color-run-error); background: var(--color-run-error-bg); }
+.idle, .tag { color: var(--color-text-secondary); background: var(--color-bg-layout); }
+.tag { flex: none; padding: 0 6px; font-size: 11px; line-height: 18px; }
+
+.brand { color: var(--color-brand); background: var(--color-bg-card); }
+
+@keyframes pulse { 50% { opacity: .4; } }
+@media (prefers-reduced-motion: reduce) {
+  .working::before { animation: none; }
+}

@@ -1,0 +1,27 @@
+.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 6px 14px;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  text-align: center;
+  text-decoration: none;
+  background: var(--gradient-primary);
+  border: 1px solid transparent;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+}
+
+.primary:not(:disabled):hover { filter: brightness(1.05); }
+.primary:not(:disabled):active { transform: scale(0.98); }
+.primary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.primary:disabled { background: var(--color-btn-disabled); cursor: not-allowed; }
+
+.secondary { composes: ghost from '../components/RunCardShell.module.css'; }
+.secondary:focus-visible { outline: 2px solid var(--color-focus); }

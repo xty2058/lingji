@@ -1,0 +1,56 @@
+.page { padding:clamp(16px,3vw,44px); color:var(--color-text-body); }
+.page nav { margin-bottom:20px; color:var(--color-text-secondary); }
+.workspace,.detail { display:grid; gap:20px; grid-template-columns:minmax(300px,360px) minmax(0,1fr); }
+.form,.preview,.dialog { border-radius:var(--radius-media); background:white; }
+.form { padding:20px; display:flex; flex-direction:column; gap:14px; }
+.form header { display:flex; align-items:center; gap:10px; padding:10px; background:var(--color-bg-page); border-radius:var(--radius-input); }
+.form header img,.files img { width:50px; height:56px; object-fit:cover; border-radius:6px; }
+.form header a { margin-left:auto; white-space:nowrap; }
+.form label,.form small,.form textarea,.form input { display:block; }
+.form small { color:var(--color-text-secondary); font-size:12px; }
+.form textarea { width:100%; min-height:70px; padding:8px; }
+.form fieldset { border:0; padding:0; margin:0; }
+.form legend,.form label { font-weight:600; }
+.form button,.detail button { cursor:pointer; }
+.form fieldset button,.detail footer button { border:1px solid var(--color-border-input); background:white; padding:6px 10px; border-radius:var(--radius-input); margin:4px 4px 0 0; }
+.form button[aria-pressed=true] { color:var(--color-brand); border-color:currentColor; }
+.preview { padding:22px; background:var(--color-bg-placeholder); display:grid; align-content:center; justify-items:center; min-height:480px; }
+.preview video,.detail video { width:100%; max-height:65vh; object-fit:contain; }
+.preview > video { max-width:300px; }
+.files { display:flex; flex-wrap:wrap; }
+.files button { padding:2px; background:white; border:0; }
+.dialog { border:0; padding:0; width:min(840px,92vw); max-height:88vh; color:var(--color-text-body); }
+.dialog::backdrop { background:rgb(16 27 39 / 48%); }
+.detail { padding:24px; grid-template-columns: minmax(0, .8fr) minmax(0,1.2fr); }
+.detail section { display:flex; flex-direction:column; align-items:flex-start; }
+.detail video { border-radius:var(--radius-media); align-self:center; background:var(--color-bg-placeholder); }
+.detail h2,.detail h3 { margin:0; }
+.detail li { margin:8px 0; }
+.close { align-self:flex-end; border:0; background:transparent; font-size:22px; }
+.detail footer { display:flex; gap:8px; margin-top:auto; padding-top:18px; }
+.skeleton { margin:12px 0; height:90px; width:82%; background:repeating-linear-gradient(transparent 0 6px,var(--color-bg-placeholder) 6px 18px,transparent 18px 24px); }
+@media(max-width:760px) { .workspace,.detail { grid-template-columns:1fr; } .detail video { max-height:34vh; } .preview {min-height:280px;} }
+
+.page nav a,.form header a { display:inline-flex; align-items:center; min-height:32px; color:var(--color-text-secondary); text-decoration:none; }
+.page nav a:hover,.form header a:hover { color:var(--color-brand); }
+.form,.preview,.detail section { min-width:0; overflow-wrap:anywhere; }
+.form textarea { border:1px solid var(--color-border-input); border-radius:var(--radius-input); font:inherit; }
+.form input { max-width:100%; }
+.summary p { white-space:pre-line; }
+.files { gap:6px; }
+.player { position:relative; align-self:center; display:grid; place-items:center; }
+.player button { position:absolute; width:44px; height:44px; border:0; border-radius:50%; background:var(--color-run-overlay); color:var(--color-bg-card); }
+.player small { color:var(--color-run-error); }
+.tags { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 20px; }
+.tags span,.detail li::before { background:var(--color-brand-bg); color:var(--color-link); }
+.tags span { padding:4px 10px; border-radius:var(--radius-composer); font-size:12px; }
+.detail ol { padding:0; list-style:none; counter-reset:shot; }
+.detail li { position:relative; counter-increment:shot; padding-left:32px; }
+.detail li::before { content:counter(shot); position:absolute; left:0; width:24px; text-align:center; border-radius:var(--radius-input); }
+.detail footer { width:100%; }
+.detail footer a { flex:1; }
+.detail footer button { margin:0; min-height:44px; }
+:where(.page,.dialog) :focus-visible { outline:2px solid var(--color-focus); outline-offset:2px; }
+.form button,.close { min-height:32px; min-width:32px; }
+.form button:not(:disabled):hover,.detail footer button:hover { border-color:var(--color-border-hover); }
+@media(max-width:760px) { .workspace,.detail {grid-template-columns:minmax(0,1fr);} }

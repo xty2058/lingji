@@ -1,0 +1,14 @@
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  font-family: var(--font-family);
+  font-size: 14px;
+  line-height: 1.5715;
+  color: var(--color-text-body);
+  background: #fff;
+}
+button, input, textarea { font-family: inherit; }
+img { display: block; }
+.version-label { color: #687078; font-size: 0.75rem; font-weight: 400; }

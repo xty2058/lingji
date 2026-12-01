@@ -1,0 +1,25 @@
+.description { line-height: 24px; }
+.entry {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: min(100%, var(--creation-width));
+  height: 220px;
+  padding: 16px;
+  background: var(--color-bg-card);
+  border: 1px dashed var(--color-border-hover);
+  border-radius: var(--radius-composer);
+  text-align: center;
+}
+.entryIcon { display: grid; place-items: center; width: 64px; height: 64px; color: var(--color-brand); background: var(--color-brand-bg); border-radius: var(--radius-feature-card); }
+.entry a { padding-inline: 28px; }
+.entry p { margin: 0; color: var(--color-text-secondary); font-size: 13px; line-height: 20px; }
+.guide .steps { margin-top: 18px; }
+.guide .steps li { gap: 8px; padding-inline: 8px; }
+.guide .steps li:not(:last-child)::after { top: 12px; left: calc(50% + 13px); width: calc(100% - 26px); }
+.steps li > span { width: 26px; height: 26px; margin-bottom: 6px; color: var(--color-brand); background: var(--color-brand-bg); border-color: transparent; font-weight: 600; }
+.steps svg { color: var(--color-text); }
+.steps h3 { margin: 0; color: var(--color-text-strong); font-size: 14px; font-weight: 600; line-height: 20px; }
+.steps p { max-width: 220px; margin: 0; color: var(--color-text-secondary); font-size: 13px; line-height: 20px; }

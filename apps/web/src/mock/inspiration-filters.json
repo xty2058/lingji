@@ -1,0 +1,150 @@
+{
+ "videoTypes": [
+  {
+   "code": "PRODUCT_DISPLAY",
+   "displayName": "商品展示"
+  },
+  {
+   "code": "PRODUCT_ORAL",
+   "displayName": "商品口播"
+  },
+  {
+   "code": "UNBOXING_EXPERIENCE",
+   "displayName": "开箱体验"
+  },
+  {
+   "code": "TRIAL_REVIEW",
+   "displayName": "试用测评"
+  },
+  {
+   "code": "STORY_PERFORMANCE",
+   "displayName": "剧情演绎"
+  },
+  {
+   "code": "PRICE_ATTRACTION",
+   "displayName": "价格吸引"
+  },
+  {
+   "code": "CREATIVE_DISPLAY",
+   "displayName": "创意展示"
+  }
+ ],
+ "categories": [
+  {
+   "name": "女装",
+   "path": "女装",
+   "children": [
+    {
+     "name": "T恤",
+     "path": "女装>T恤"
+    },
+    {
+     "name": "内搭",
+     "path": "女装>内搭"
+    },
+    {
+     "name": "半身裙",
+     "path": "女装>半身裙"
+    },
+    {
+     "name": "大码女装",
+     "path": "女装>大码女装"
+    },
+    {
+     "name": "套装/学生校服/工作制服",
+     "path": "女装>套装/学生校服/工作制服"
+    },
+    {
+     "name": "衬衫",
+     "path": "女装>衬衫"
+    },
+    {
+     "name": "裤子",
+     "path": "女装>裤子"
+    },
+    {
+     "name": "连衣裙",
+     "path": "女装>连衣裙"
+    }
+   ]
+  },
+  {
+   "name": "生鲜",
+   "path": "生鲜",
+   "children": [
+    {
+     "name": "肉禽及肉禽制品",
+     "path": "生鲜>肉禽及肉禽制品"
+    },
+    {
+     "name": "蔬菜/蔬菜制品",
+     "path": "生鲜>蔬菜/蔬菜制品"
+    }
+   ]
+  },
+  {
+   "name": "男装",
+   "path": "男装",
+   "children": [
+    {
+     "name": "T恤",
+     "path": "男装>T恤"
+    },
+    {
+     "name": "套装",
+     "path": "男装>套装"
+    },
+    {
+     "name": "裤子",
+     "path": "男装>裤子"
+    }
+   ]
+  },
+  {
+   "name": "粮油调味",
+   "path": "粮油调味",
+   "children": [
+    {
+     "name": "米/面粉/杂粮",
+     "path": "粮油调味>米/面粉/杂粮"
+    }
+   ]
+  },
+  {
+   "name": "速食/干货",
+   "path": "速食/干货",
+   "children": [
+    {
+     "name": "南北干货/肉类干货",
+     "path": "速食/干货>南北干货/肉类干货"
+    },
+    {
+     "name": "方便速食",
+     "path": "速食/干货>方便速食"
+    }
+   ]
+  },
+  {
+   "name": "零食/坚果/特产",
+   "path": "零食/坚果/特产",
+   "children": [
+    {
+     "name": "坚果/炒货",
+     "path": "零食/坚果/特产>坚果/炒货"
+    },
+    {
+     "name": "糕点/点心",
+     "path": "零食/坚果/特产>糕点/点心"
+    },
+    {
+     "name": "肉干肉脯/熏腊卤味/肉类熟食",
+     "path": "零食/坚果/特产>肉干肉脯/熏腊卤味/肉类熟食"
+    },
+    {
+     "name": "蜜饯/果干/水果制品",
+     "path": "零食/坚果/特产>蜜饯/果干/水果制品"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+/* 开发样例页使用独立版心，不挂载对话和鉴权组件。 */
+.page { min-height: 100%; padding: 40px 16px 64px; background: var(--color-bg-layout); }
+.page > * { width: min(100%, 820px); margin-inline: auto; }
+.page h1, .page h2 { color: var(--color-text-strong); }
+.page h1 { margin-block: 0 8px; font-size: 28px; }
+.note { margin-block: 0 30px; color: var(--color-text-secondary); font-size: 12px; }
+.page h2 { margin-block: 0 18px; font-size: 21px; }
+.page section + section { margin-top: 42px; }
+.page article + article { margin-top: 22px; }
+.page h3 { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--color-text-secondary); }

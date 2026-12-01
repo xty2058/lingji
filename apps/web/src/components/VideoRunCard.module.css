@@ -1,0 +1,15 @@
+/* 商品成片的输入素材、设置与成片预览 */
+.sources { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; font-size: 13px; color: var(--color-text-secondary); }
+.sources img { width: 48px; height: 48px; object-fit: cover; background: var(--color-run-tile); border: 1px solid var(--color-border); border-radius: 8px; }
+.desc { margin: 0; color: var(--color-text-secondary); white-space: pre-line; }
+.field { min-width: 0; margin: 24px 0 0; padding: 0; border: 0; }
+.field legend { padding: 0; font-size: 16px; font-weight: 600; }
+.field > div { margin: 8px 0 0; }
+.generationNote { margin: 16px 0 0; font-size: 13px; color: var(--color-text-secondary); }
+.player { width: 100%; }
+.player video { background: var(--color-send-bg); }
+.player img { object-fit: cover; }
+.r9x16 { max-width: 360px; aspect-ratio: 9 / 16; }
+.r1x1 { max-width: 640px; aspect-ratio: 1; }
+.r16x9 { aspect-ratio: 16 / 9; }
+.meta { margin: 8px 0 0; font-size: 13px; color: var(--color-text-secondary); }

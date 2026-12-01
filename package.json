@@ -1,0 +1,29 @@
+{
+  "name": "lingji-app",
+  "version": "1.0.0",
+  "description": "AIGC 商家内容创作平台",
+  "scripts": {
+    "oss:check": "npm run oss:check -w @lingji/bff",
+    "dev": "npm run dev -w @lingji/web",
+    "build": "npm run build -w @lingji/web",
+    "dev:bff": "npm run dev -w @lingji/bff",
+    "test": "node --test apps/web/scripts/test-cutout.mjs apps/web/scripts/test-draft-copy.mjs && npm test -w @lingji/bff",
+    "typecheck": "npm run typecheck -w @lingji/web && npm run typecheck -w @lingji/bff",
+    "metrics": "npm run metrics -w @lingji/bff --",
+    "invite": "npm run invite -w @lingji/bff --",
+    "image:smoke": "npm run image:smoke -w @lingji/bff --",
+    "plan:smoke": "npm run plan:smoke -w @lingji/bff --",
+    "asr:smoke": "npm run asr:smoke -w @lingji/bff --"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "playwright": "^1.65.1"
+  },
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ]
+}

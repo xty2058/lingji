@@ -1,0 +1,58 @@
+// 端到端检查直播切片：真实 Agent 对话创建任务 → 卡片里分片上传 → 识别 → 挑片段 → 选片 → 裁剪 → 资产页。
+// 需要 BFF 以 CLIP_MOCK=1 启动（语音识别和挑片段用演示数据，上传和 ffmpeg 裁剪是真实的）。
+// 用法：INVITE=<邀请码> VIDEO_PATH=<带声音的视频> node scripts/e2e-clip.cjs
+const { chromium } = require('playwright');
+const OUT = process.env.OUT || '/tmp/lj-e2e';
+(async () => {
+  const browser = await chromium.launch({ channel: 'chrome', headless: true });
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, baseURL: 'http://127.0.0.1:5173' });
+  const redeem = await context.request.post('/bff/invite/redeem', { data: { code: process.env.INVITE } });
+  if (!redeem.ok()) throw new Error('邀请码兑换失败 ' + redeem.status());
+  const page = await context.newPage();
+  page.on('pageerror', (e) => console.log('PAGEERROR', e.message));
+  await page.goto('/create');
+  await page.locator('textarea').first().fill('我有一段直播带货的录像，帮我切成短视频，重点要报价和讲卖点的片段。');
+  await page.getByRole('button', { name: '发送' }).click();
+  await page.waitForURL(/\/create\/.+/);
+  const chatId = page.url().split('/').pop();
+  const card = page.locator('[class*=_card_]').filter({ hasText: '直播切片' }).last();
+  await card.getByText('等你上传录像').waitFor({ timeout: 180000 });
+  const shot = async (name) => { await page.waitForTimeout(500); await card.scrollIntoViewIfNeeded(); await page.screenshot({ path: `${OUT}/${name}.png`, fullPage: true }); };
+  console.log('assistant:', (await page.locator('[class*=markdown]').allInnerTexts()).join(' | ').slice(0, 160));
+  await shot('clip-1-upload');
+  const t0 = Date.now();
+  await card.locator('input[type=file]').setInputFiles(process.env.VIDEO_PATH);
+  await card.getByText('上传中').waitFor({ timeout: 15000 });
+  await card.getByText('等你确认').waitFor({ timeout: 300000 });
+  console.log('upload sec', Math.round((Date.now() - t0) / 1000), '|', await card.locator('[class*=lead]').innerText());
+  await shot('clip-2-confirm');
+  await card.getByRole('button', { name: '开始识别并挑选片段' }).click();
+  await card.getByText('等你选片').waitFor({ timeout: 300000 });
+  const boxes = card.getByRole('checkbox');
+  console.log('candidates', await boxes.count());
+  await shot('clip-3-review');
+  for (let i = 2; i < await boxes.count(); i += 1) await boxes.nth(i).uncheck();
+  await card.getByRole('button', { name: /生成选中的 2 条/ }).click();
+  await card.getByText('已完成').waitFor({ timeout: 600000 });
+  const videos = card.locator('video');
+  console.log('clips', await videos.count());
+  const meta = await videos.first().evaluate((v) => new Promise((r) => { const f = () => r({ d: Math.round(v.duration), w: v.videoWidth, h: v.videoHeight }); v.readyState >= 1 ? f() : v.addEventListener('loadedmetadata', f, { once: true }); }));
+  console.log('first clip', JSON.stringify(meta));
+  await shot('clip-4-done');
+  const src = (await videos.first().getAttribute('src')).split('#')[0];
+  const range = await context.request.get(src, { headers: { Range: 'bytes=0-9' } });
+  console.log('range', range.status(), range.headers()['content-range']);
+  await page.reload();
+  await page.locator('[class*=_card_]').filter({ hasText: '已完成' }).locator('video').first().waitFor({ timeout: 30000 });
+  console.log('reload ok');
+  await page.goto('/assets');
+  await page.getByRole('tab', { name: '视频' }).click();
+  await page.locator('section video').first().waitFor({ timeout: 15000 });
+  console.log('assets videos', await page.locator('section video').count());
+  await page.waitForTimeout(1500);
+  await page.screenshot({ path: `${OUT}/clip-5-assets.png` });
+  const other = await browser.newContext({ baseURL: 'http://127.0.0.1:5173' });
+  await other.request.post('/bff/invite/redeem', { data: { code: process.env.INVITE } });
+  console.log('other visitor', (await other.request.get(src)).status(), (await other.request.put(`/bff/chats/${chatId}/clip-runs/x/upload/parts/0`, { data: 'x' })).status());
+  await browser.close();
+})().catch((e) => { console.error('E2E FAILED:', e.message.split('\n')[0]); process.exit(1); });
